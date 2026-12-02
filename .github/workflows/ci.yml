@@ -114,7 +114,9 @@ jobs:
                   # deprecated by the engine release after 0.1.15.
                   # A `+` line is text in Carve 0.2, which reports it as a
                   # deprecated continuation marker; a 0.1 server does not.
-                  'text': '# Title\n\n**markdown bold**\n\n|=> Price |= Name |\n| 1 | a |\n\n- item\n+\n  more\n',
+                  # A 0.2 server reports `deprecated-*` only in upgrade mode,
+                  # which the `carve: 0.1` frontmatter turns on.
+                  'text': '---\ncarve: 0.1\n---\n# Title\n\n**markdown bold**\n\n|=> Price |= Name |\n| 1 | a |\n\n- item\n+\n  more\n',
               }},
           }))
           server.stdin.flush()
