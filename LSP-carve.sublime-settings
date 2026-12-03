@@ -30,6 +30,10 @@
 	// set what you want to override. Examples:
 	//
 	//   "carve.format.alignTables": true,
+	//   "carve.lint.upgrade": true,
+	//   "carve.render.headingShift": 1,
+	//   "carve.lint.upgrade": true,
+	//   "carve.render.headingShift": 1,
 	//   "carve.severities": { "table-width-total": "error" },
 	//   "carve.includes.enabled": "on",
 	//   "carve.includes.includeRoot": "${folder}",
