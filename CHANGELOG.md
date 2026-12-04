@@ -13,6 +13,7 @@ Sublime now bundles the Carve 0.2 build of carve-lsp.
 
 ### Improvements
 
+- The bundled server understands glued div names and leaf extension lines, and the settings schema now exposes upgrade lint and heading shift (#42).
 - *Export as Markdown* writes a `.md` file through the Carve 0.2 `markdown` writer (#26).
 - The default settings set `initializationOptions.carve.pdfExportCommand`, so *Export as PDF* stays available with the newer server (#24).
 
