@@ -2,13 +2,13 @@
 
 ## Unreleased
 
-## 0.2.0 - 2026-11-27
+## 0.2.0 - 2026-12-04
 
 Sublime now bundles the Carve 0.2 build of carve-lsp.
 
 ### Breaking
 
-- Bundles the Carve 0.2 build of carve-lsp. Diagnostics use the 0.2 lint ids; update any `carve.severities` key that names an old id (#24).
+- Bundles the Carve 0.2 build of carve-lsp. Diagnostics use the 0.2 lint ids; update any `carve.severities` key that names an old id (#24, #25).
 - The bundled server needs Node 22 or later (#26).
 
 ### Improvements
@@ -17,6 +17,7 @@ Sublime now bundles the Carve 0.2 build of carve-lsp.
 - The default settings set `initializationOptions.carve.pdfExportCommand`, so *Export as PDF* stays available with the newer server (#24).
 
 **Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.1.8...0.2.0
+
 
 ## 0.1.8
 
