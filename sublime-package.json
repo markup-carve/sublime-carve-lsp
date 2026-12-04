@@ -101,6 +101,18 @@
                       "default": false,
                       "markdownDescription": "Align table cells in document, range and on-type formatting. The *Align table* code action works without this setting."
                     },
+                    "carve.lint.upgrade": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Lint upgrade mode: run the 0.1 migration rules (`deprecated-*`, `thematic-break-spelling` and the other upgrade rules) and offer their quick fixes. A document whose line-1 frontmatter declares Carve 0.1 gets these findings without it."
+                    },
+                    "carve.render.headingShift": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5,
+                      "default": 0,
+                      "markdownDescription": "Move every heading of the HTML preview and of the HTML and Markdown exports down by this many levels."
+                    },
                     "carve.severities": {
                       "type": "object",
                       "additionalProperties": {
