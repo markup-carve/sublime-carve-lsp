@@ -69,10 +69,6 @@ jobs:
 
       - name: Install the pinned carve-lsp
         working-directory: language-server
-        # carve-lsp and its engine are git pins on main; npm 12 refuses a
-        # transitive git dependency unless allow-git says otherwise.
-        env:
-          npm_config_allow_git: all
         run: npm install --no-audit --no-fund
 
       - name: Verify Markdown export
@@ -119,6 +115,13 @@ jobs:
                   'text': '---\ncarve: 0.1\n---\n# Title\n\n**markdown bold**\n\n|=> Price |= Name |\n| 1 | a |\n\n- item\n+\n  more\n',
               }},
           }))
+          server.stdin.write(frame({
+              'jsonrpc': '2.0', 'method': 'textDocument/didOpen',
+              'params': {'textDocument': {
+                  'uri': 'file:///late.crv', 'languageId': 'carve', 'version': 1,
+                  'text': ':::note\nBody.\n:::\n\n::youtube[abc]{width=640}\n',
+              }},
+          }))
           server.stdin.flush()
           time.sleep(3)
           server.terminate()
@@ -126,6 +129,22 @@ jobs:
           text = out.decode('utf-8', 'replace')
 
           problems = []
+          late = None
+          rest = out
+          while rest.startswith(b'Content-Length: '):
+              head, _, rest = rest.partition(b'\r\n\r\n')
+              size = int(head.split(b'\r\n')[0].split(b': ')[1])
+              message, rest = json.loads(rest[:size]), rest[size:]
+              params = message.get('params') or {}
+              if message.get('method') == 'textDocument/publishDiagnostics' and params['uri'] == 'file:///late.crv':
+                  late = params['diagnostics']
+          if late is None:
+              problems.append('no diagnostics published for the glued div document')
+          for finding in late or []:
+              if finding.get('code') in ('block-marker-as-text', 'unclosed-container-fence'):
+                  problems.append('glued div `:::note` reported as %s' % finding['code'])
+              elif finding['range']['start']['line'] == 4:
+                  problems.append('leaf extension line reported as %s' % finding.get('code'))
           if '"capabilities"' not in text:
               problems.append('no capabilities in the initialize response')
           if 'publishDiagnostics' not in text:
