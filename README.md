@@ -22,7 +22,3 @@ Open a `.crv` file and run `LSP: Goto Definition` from the command palette.
 - [Carve documentation](https://markup-carve.github.io/carve/)
 - [Setup and full guide](docs/guide.md)
 - [Documentation index](docs/README.md)
-
-## License
-
-[MIT](LICENSE)
