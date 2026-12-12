@@ -4,11 +4,16 @@
 
 ## 0.2.1 - 2026-12-12
 
-Fresh installs keep Markdown export working with the published Carve language server.
+Sublime now bundles the published Carve LSP 0.2.1 server and Carve 0.2.1 engine.
 
 ### Fixes
 
-- Constrain the bundled carve-lsp 0.2.0 server to its compatible Carve 0.2.0 engine. Its dependency range also admits Carve 0.2.1, which makes *Export as Markdown* fail (#48).
+- Fresh installs keep *Export as Markdown* working by pairing the server with its compatible Carve engine (#48, #49).
+- The 0.2.1 server pin restores the exact `<==>` arrow and leaves `<=>` literal in previews (#49, markup-carve/carve-lsp#707).
+
+### Improvements
+
+- The bundled server adds navigation for `:cite[...]` keys and list nesting code actions (#49, markup-carve/carve-lsp#708, markup-carve/carve-lsp#695).
 
 **Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.2.0...0.2.1
 
