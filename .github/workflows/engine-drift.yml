@@ -129,7 +129,7 @@ jobs:
           # which is already the case here (the lockfile holds 0.1.1 while
           # `^0.1.1` would now take 0.1.2), so the distance below would have
           # been measured against the wrong tag.
-          engine="$(node -p "require('./language-server/node_modules/@markup-carve/carve/package.json').version")"
+          engine="$(node -p "const {createRequire}=require('node:module');const server=createRequire(require.resolve('./language-server/node_modules/@markup-carve/carve-lsp/package.json'));server('@markup-carve/carve/package.json').version")"
           if [ -z "${engine}" ]; then
             echo "::error::no @markup-carve/carve is installed under the pinned carve-lsp, so the engine behind this client cannot be identified"
             exit 1
