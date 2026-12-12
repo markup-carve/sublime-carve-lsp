@@ -148,7 +148,12 @@ jobs:
             exit 1
           fi
           if [ "${engine}" != "${available}" ]; then
-            echo "::warning::the lockfile holds engine ${engine} while the server's range ${range} would now take ${available} - refreshing language-server/package-lock.json moves the engine without touching any pin"
+            override="$(node -p "const p=require('./language-server/package.json');(p.overrides||{})['@markup-carve/carve']||''")"
+            if [ "${engine}" = "${override}" ]; then
+              echo "::notice::the package intentionally overrides Carve to ${override}; remove the override after a compatible server release is published"
+            else
+              echo "::warning::the lockfile holds engine ${engine} while the server's range ${range} would now take ${available} - refreshing language-server/package-lock.json moves the engine without touching any pin"
+            fi
           fi
           echo "engine=${engine}" >> "${GITHUB_OUTPUT}"
 
