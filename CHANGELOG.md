@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-12
+
+Fresh installs keep Markdown export working with the published Carve language server.
+
+### Fixes
+
+- Constrain the bundled carve-lsp 0.2.0 server to its compatible Carve 0.2.0 engine. Its dependency range also admits Carve 0.2.1, which makes *Export as Markdown* fail (#48).
+
+**Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.2.0...0.2.1
+
 ## 0.2.0 - 2026-12-04
 
 Sublime now bundles the Carve 0.2 build of carve-lsp.
