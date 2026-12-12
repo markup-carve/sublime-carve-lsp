@@ -2,5 +2,8 @@
   "private": true,
   "dependencies": {
     "@markup-carve/carve-lsp": "0.2.0"
+  },
+  "overrides": {
+    "@markup-carve/carve": "0.2.0"
   }
 }
