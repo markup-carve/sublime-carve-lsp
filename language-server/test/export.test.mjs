@@ -25,6 +25,6 @@ test('the published Carve engine renders the Sublime preview sample', () => {
   assert.match(html, /<section id="A-heading">\s*<h1>A heading<\/h1>/);
   assert.match(html, /<th scope="col">Name<\/th><th scope="col">Qty<\/th>/);
   assert.match(html, /<td>Apple<\/td><td>2<\/td>/);
-  assert.match(html, /<p>→ ⇐&gt; ⇔<\/p>/);
+  assert.match(html, /<p>→ ⇔ &lt;=&gt;<\/p>/);
   assert.match(html, /<code class="language-js">const answer = 42;/);
 });
