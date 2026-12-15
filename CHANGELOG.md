@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.2.2 - 2026-12-15
+
+Sublime’s bundled language server now runs carve-lsp 0.2.2, built on Carve 0.2.2 (#50).
+
+### Fixes
+
+- Markdown export keeps a literal exclamation mark before a link so the link stays a link instead of becoming an image (#50).
+- Upgrading a Carve 0.1 document preserves the meaning of arrow and comparison sequences such as `>>=` (#50).
+
+### Improvements
+
+- When the editor sends file rename requests, the server can update relative links, image paths, and includes across indexed documents after a file or folder moves (#50).
+
+**Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.2.1...0.2.2
+
 ## 0.2.1 - 2026-12-12
 
 Sublime now bundles the published Carve LSP 0.2.1 server and Carve 0.2.1 engine.

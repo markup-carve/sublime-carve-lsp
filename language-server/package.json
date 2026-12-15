@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "@markup-carve/carve-lsp": "0.2.1"
+    "@markup-carve/carve-lsp": "0.2.2"
   }
 }

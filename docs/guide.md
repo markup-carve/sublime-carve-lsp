@@ -10,7 +10,7 @@ adds everything a language server provides on top of it.
 
 ## Carve 0.2
 
-This release bundles the published Carve 0.2.0 build of carve-lsp.
+This release bundles carve-lsp 0.2.2 with the Carve 0.2.2 engine.
 Install it from Package Control. What changes for a Sublime user:
 
 - Diagnostics use the Carve 0.2 lint ids. Renamed rules keep their meaning
