@@ -177,6 +177,10 @@ write next to the source: `notes.crv` becomes `notes.md`, `notes.html` or
 `notes.pdf`, replacing an existing file. Run them from **LSP: Source Action**
 in the command palette.
 
+Save the exported Markdown or HTML file before you export again. The server
+works out what to replace from the file on disk, so exporting over an unsaved
+buffer can leave old content behind the new.
+
 The pinned Carve 0.2 engine provides the `markdown` writer (C2-W-001).
 
 *Export as PDF* is a server command, which carve-lsp advertises only when the
@@ -188,9 +192,9 @@ client opts in at startup. This package's default settings opt in:
 }
 ```
 
-Overriding `initializationOptions` in your own settings replaces that object,
-so keep `"carve": { "pdfExportCommand": true }` in it or the PDF action
-disappears.
+LSP merges `initializationOptions` from your own settings into these defaults,
+so setting another key there keeps the PDF action. To turn it off, set
+`"carve": { "pdfExportCommand": false }`.
 
 *Export as PDF* produces the PDF one of two ways:
 
