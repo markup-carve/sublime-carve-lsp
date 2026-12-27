@@ -51,7 +51,7 @@ Advertised by carve-lsp and surfaced through the LSP package:
 |---|---|
 | **Diagnostics** | Markdown/Djot habits that silently produce wrong output - `**bold**` (Carve bold is a single `*`), `~~strike~~`, and with `carve.severities` also `+` bullets - plus unresolved references and other document problems |
 | **Code actions** | Quick fixes for those diagnostics (including rewriting a deprecated `\|=>` table alignment as `\|={>}`), *Align table*, CSV/TSV to pipe table and back, and *Export as Markdown / HTML / PDF* (see [Export](#export)) |
-| **Document symbols** | Headings as an outline (`LSP: Document Symbols`) |
+| **Document symbols** | Headings as an outline (`LSP: Goto Symbol`) |
 | **Hover** | Explains the construct under the cursor |
 | **Go to definition** | Jumps a `</#id>` cross-reference, a `[^footnote]`, or a `[link][ref]` to what it names |
 | **Find references** | Every use of a heading id, footnote, or reference definition |
@@ -82,7 +82,7 @@ installation is required**.
 **LSP ships its keybindings commented out**, so `F12` and friends do nothing
 until you enable them - this is LSP's default, not a problem with this package.
 Every feature is available immediately from the command palette
-(`LSP: Goto Definition`, `LSP: Find References`, `LSP: Rename`, ...).
+(`LSP: Goto Definition`, `LSP: Find References`, `LSP: Rename Symbol`, ...).
 
 To bind the common ones, run **Preferences: LSP Key Bindings** from the command
 palette (it opens the same user key-bindings file on the right, with LSP's own
