@@ -116,6 +116,9 @@ overrides the same key in the project's `.carverc.json`; anything you leave out
 comes from that file, then from the server default. So leave `settings` empty
 unless you want to override the project.
 
+`carve.includes.*` and `carve.pdf.*` are the exception: the server reads them
+only from your Sublime settings and ignores them in `.carverc.json`.
+
 ```jsonc
 {
 	"settings": {

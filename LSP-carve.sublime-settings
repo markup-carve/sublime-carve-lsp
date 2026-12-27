@@ -27,7 +27,8 @@
 
 	// Server settings, sent under the `carve` section. A key left out here comes
 	// from the project's `.carverc.json`, then from the server default, so only
-	// set what you want to override. Examples:
+	// set what you want to override. The server ignores "carve.includes.*" and
+	// "carve.pdf.*" in `.carverc.json`, so those can only be set here. Examples:
 	//
 	//   "carve.format.alignTables": true,
 	//   "carve.lint.upgrade": true,
