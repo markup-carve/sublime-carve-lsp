@@ -55,7 +55,7 @@
                         "type": "string"
                       },
                       "default": [],
-                      "markdownDescription": "Enabled extension names. `semantic-span` colors `samp`, `var`, `cite` and `dfn` as keywords in span attributes. Under Carve 0.2 it does not reach the lint rules yet."
+                      "markdownDescription": "Enabled extension names. `semantic-span` colors `samp`, `var`, `cite` and `dfn` as keywords in span attributes. It also makes the lint rules `semantic-attribute-outside-span` and `semantic-attribute-value-ignored` check these names."
                     },
                     "carve.inlayHints": {
                       "anyOf": [
