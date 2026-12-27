@@ -20,10 +20,10 @@ Install it from Package Control. What changes for a Sublime user:
   `carve.severities` names them with any value but `"off"`.
 - A `+` alone on an unindented line directly below a list item or a quote
   attaches the block that starts on the next line to that item or quote
-  (C2-B-240 to C2-B-253). `- +` takes the line below it as the item's content.
-  The `+` stays text if there is a blank line above or below it, or if the next
-  line is indented. Write `\+` to keep it literal. The "Escape the `+`" quick
-  fix is gone.
+  (C2-B-240 to C2-B-253). It stays text if there is a blank line above or below
+  it, or if the next line is indented. In an item that holds only a marker and
+  `+`, the paragraph or block on the next line becomes the content of the item.
+  Write `\+` to keep a `+` literal. The "Escape the `+`" quick fix is gone.
 - *Export as Markdown* writes a `.md` file beside the Carve source through the
   Carve 0.2 `markdown` writer (C2-W-001).
 - *Export as PDF* needs the `initializationOptions.carve.pdfExportCommand`
