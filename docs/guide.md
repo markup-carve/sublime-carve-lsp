@@ -22,7 +22,8 @@ Install it from Package Control. What changes for a Sublime user:
   attaches the block that starts on the next line to that item or quote
   (C2-B-240 to C2-B-253). It stays text if there is a blank line above or below
   it, or if the next line is indented. In an item that holds only a marker and
-  `+`, the paragraph or block on the next line becomes the content of the item.
+  `+`, an unindented paragraph or block on the next line becomes the content of
+  the item.
   Write `\+` to keep a `+` literal. The "Escape the `+`" quick fix is gone.
 - *Export as Markdown* writes a `.md` file beside the Carve source through the
   Carve 0.2 `markdown` writer (C2-W-001).
