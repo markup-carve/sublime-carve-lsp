@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.2.3 - 2026-12-31
+
+LSP-carve settings follow the current LSP option name, and the guide and settings schema match what the server does.
+
+### Fixes
+
+- The default settings, the schema and the guide use `initialization_options`, the name LSP now expects. Following the guide no longer gives a deprecation warning. `initializationOptions` in your own settings still works (#53).
+- The settings schema shows the real include limits: 16 levels for `carve.includes.maxDepth` and 8 MiB for `carve.includes.maxBytes`. Both can only be lowered (#53).
+- The guide and the schema say which settings the server ignores in `.carverc.json`, that your own `initialization_options` are merged into the defaults, and that `semantic-span` also affects two lint rules (#51).
+- The guide explains when a `+` line attaches the next block and when it stays text, and uses the command names the LSP package registers (#52).
+
+### Improvements
+
+- The guide lists the `carve.lint.upgrade` and `carve.render.headingShift` settings (#53).
+
+**Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.2.2...0.2.3
+
 ## 0.2.2 - 2026-12-15
 
 Sublime’s bundled language server now runs carve-lsp 0.2.2, built on Carve 0.2.2 (#50).
