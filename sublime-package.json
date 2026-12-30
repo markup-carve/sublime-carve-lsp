@@ -15,7 +15,7 @@
                   "default": "auto",
                   "markdownDescription": "The path to the server binary to use for starting the language server. Use `auto` for the package to manage (install/update) server automatically.\n\n> [!NOTE]\n> Change this instead of directly updating `command` - the `${server_path}` variable is dynamically resolved based on this setting.\n\n> [!WARNING]\n> Using custom binary could result in package settings not matching what server supports."
                 },
-                "initializationOptions": {
+                "initialization_options": {
                   "type": "object",
                   "properties": {
                     "workspaceTrusted": {
@@ -34,6 +34,9 @@
                       }
                     }
                   }
+                },
+                "initializationOptions": {
+                  "$ref": "sublime://settings/LSP-carve#/definitions/PluginConfig/properties/initialization_options"
                 },
                 "settings": {
                   "type": "object",
@@ -77,7 +80,7 @@
                     "carve.exportActions": {
                       "type": "boolean",
                       "default": true,
-                      "markdownDescription": "Offer the *Export as Markdown*, *Export as HTML* and *Export as PDF* source actions. *Export as PDF* also needs `initializationOptions.carve.pdfExportCommand`."
+                      "markdownDescription": "Offer the *Export as Markdown*, *Export as HTML* and *Export as PDF* source actions. *Export as PDF* also needs `initialization_options.carve.pdfExportCommand`."
                     },
                     "carve.pdf.crv2pdfPath": {
                       "type": "string",
@@ -136,7 +139,7 @@
                         "off"
                       ],
                       "default": "auto",
-                      "markdownDescription": "Resolve `{{ path }}` includes. `auto` resolves them only when `initializationOptions.workspaceTrusted` is `true`; `on` always; `off` never."
+                      "markdownDescription": "Resolve `{{ path }}` includes. `auto` resolves them only when `initialization_options.workspaceTrusted` is `true`; `on` always; `off` never."
                     },
                     "carve.includes.includeRoot": {
                       "type": "string",
@@ -158,13 +161,16 @@
                     "carve.includes.maxDepth": {
                       "type": "integer",
                       "minimum": 1,
+                      "maximum": 16,
                       "default": 16,
-                      "markdownDescription": "Maximum transitive include depth."
+                      "markdownDescription": "Maximum transitive include depth. The engine allows at most 16."
                     },
                     "carve.includes.maxBytes": {
                       "type": "integer",
                       "minimum": 1,
-                      "markdownDescription": "Total byte budget across the include graph. Defaults to the larger of 1 MiB and 8 times the document."
+                      "maximum": 8388608,
+                      "default": 8388608,
+                      "markdownDescription": "Total byte budget across the include graph. 8 MiB is the default and the maximum."
                     },
                     "carve.includes.maxResolverCalls": {
                       "type": "integer",

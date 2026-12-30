@@ -5,7 +5,7 @@
 [![Package Control](https://img.shields.io/packagecontrol/dt/LSP-carve)](https://packagecontrol.io/packages/LSP-carve)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Language server integration for Carve in Sublime Text through `carve-lsp`. This package installs as **LSP-carve** and follows the server version managed by `lsp_utils`. See the [Carve documentation](https://markup-carve.github.io/carve/) for the markup language.
+Language server integration for Carve in Sublime Text through `carve-lsp`. This package installs as **LSP-carve** and pins one `carve-lsp` version, which `lsp_utils` installs. See the [Carve documentation](https://markup-carve.github.io/carve/) for the markup language.
 
 This release supports Carve 0.2; the [guide](docs/guide.md#carve-02) lists what changed.
 
