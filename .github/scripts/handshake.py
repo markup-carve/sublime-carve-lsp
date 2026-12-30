@@ -48,7 +48,7 @@ def exchange(server):
         'initializationOptions': {'carve': {'pdfExportCommand': True}},
     }, request_id=1)
     result, diagnostics = None, {}
-    while result is None or len(diagnostics) < 2:
+    while result is None or not {UPGRADE[0], GLUED[0]} <= diagnostics.keys():
         message = receive(server)
         if message is None:
             break
