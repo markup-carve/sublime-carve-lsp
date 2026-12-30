@@ -109,8 +109,9 @@ bindings for reference on the left) and add:
 ```
 
 The capability guard means each key keeps its normal behavior in files no
-server handles. `alt+enter` (code action) and `shift+f12` (find references) are
-enabled by LSP out of the box.
+server handles. `shift+f12` (find references) is enabled by LSP out of the box.
+Code actions have no default key: run **LSP: Code Action** from the command
+palette or bind `lsp_code_actions`.
 
 ## Configuration
 

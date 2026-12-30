@@ -12,6 +12,7 @@ LSP-carve settings follow the current LSP option name, and the guide and setting
 - The settings schema shows the real include limits: 16 levels for `carve.includes.maxDepth` and 8 MiB for `carve.includes.maxBytes`. Both can only be lowered (#53).
 - The guide and the schema say which settings the server ignores in `.carverc.json`, that your own `initialization_options` are merged into the defaults, and that `semantic-span` also affects two lint rules (#51).
 - The guide explains when a `+` line attaches the next block and when it stays text, and uses the command names the LSP package registers (#52).
+- The guide no longer says that LSP binds `alt+enter` to code actions. They have no default key (#54).
 
 ### Improvements
 
