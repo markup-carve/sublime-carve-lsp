@@ -13,7 +13,7 @@
 	// the sublime-carve package, which this plugin expects to be installed.
 	"selector": "text.carve",
 
-	"initializationOptions": {
+	"initialization_options": {
 		// Sublime Text has no workspace trust, so the server treats every window
 		// as untrusted and leaves `{{ path }}` includes off. Set this to true, or
 		// set "carve.includes.enabled" to "on" below, to resolve includes.
@@ -37,6 +37,6 @@
 	//   "carve.includes.enabled": "on",
 	//   "carve.includes.includeRoot": "${folder}",
 	//
-	// The full list is in the settings schema and in the carve-lsp README.
+	// The full list is in the settings schema and in the carve-lsp guide.
 	"settings": {},
 }

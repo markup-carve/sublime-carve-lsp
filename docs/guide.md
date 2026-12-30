@@ -27,7 +27,7 @@ Install it from Package Control. What changes for a Sublime user:
   Write `\+` to keep a `+` literal. The "Escape the `+`" quick fix is gone.
 - *Export as Markdown* writes a `.md` file beside the Carve source through the
   Carve 0.2 `markdown` writer (C2-W-001).
-- *Export as PDF* needs the `initializationOptions.carve.pdfExportCommand`
+- *Export as PDF* needs the `initialization_options.carve.pdfExportCommand`
   opt-in, which this package's default settings turn on.
 
 The full list of language changes is `spec/0.2/UPGRADING.md` in the
@@ -51,7 +51,7 @@ Advertised by carve-lsp and surfaced through the LSP package:
 | Feature | What it gives you |
 |---|---|
 | **Diagnostics** | Markdown/Djot habits that silently produce wrong output - `**bold**` (Carve bold is a single `*`), `~~strike~~`, and with `carve.severities` also `+` bullets - plus unresolved references and other document problems |
-| **Code actions** | Quick fixes for those diagnostics (including rewriting a deprecated `\|=>` table alignment as `\|={>}`), *Align table*, CSV/TSV to pipe table and back, and *Export as Markdown / HTML / PDF* (see [Export](#export)) |
+| **Code actions** | Quick fixes for those diagnostics, *Align table*, the 0.1 to 0.2 upgrade (and, with `carve.lint.upgrade`, single fixes such as rewriting a deprecated `\|=>` table alignment as `\|={>}`), CSV/TSV to pipe table and back, and *Export as Markdown / HTML / PDF* (see [Export](#export)) |
 | **Document symbols** | Headings as an outline (`LSP: Goto Symbol`) |
 | **Hover** | Explains the construct under the cursor |
 | **Go to definition** | Jumps a `</#id>` cross-reference, a `[^footnote]`, or a `[link][ref]` to what it names |
@@ -59,11 +59,11 @@ Advertised by carve-lsp and surfaced through the LSP package:
 | **Rename** | Renames an id or label and every reference to it |
 | **Formatting** | `carve fmt` through the standard LSP format command |
 | **Folding** | Sections, containers, and fenced blocks |
-| **Completion** | Triggered on `:`, `#`, `^`, `[`, `@`, `{`, including include paths, regions and options |
+| **Completion** | Triggered on `:`, `#`, `^`, `[`, `@`, `{`, `$`, including include paths, regions and options |
 | **Inlay hints** | Generated heading ids, colon-fence closers, and a hint after a bare list marker |
 | **Includes** | Diagnostics, go-to-definition and completion on `{{ path }}` directives, with lint findings from included files shown on the directive - off until enabled, see [Includes](#includes) |
 
-Colouring stays with the syntax definition by default. carve-lsp also offers
+Coloring stays with the syntax definition by default. carve-lsp also offers
 semantic tokens, which LSP applies only when its `semantic_highlighting`
 setting is on. Inlay hints likewise need LSP's `show_inlay_hints` setting.
 
@@ -108,7 +108,7 @@ bindings for reference on the left) and add:
 ]
 ```
 
-The capability guard means each key keeps its normal behaviour in files no
+The capability guard means each key keeps its normal behavior in files no
 server handles. `alt+enter` (code action) and `shift+f12` (find references) are
 enabled by LSP out of the box.
 
@@ -142,6 +142,8 @@ only from your Sublime settings and ignores them in `.carverc.json`.
 | `carve.exportActions` | `true` | Offer the *Export as Markdown / HTML / PDF* actions |
 | `carve.formatter` | `"conservative"` | `"migration"` opts into whole-document canonical formatting |
 | `carve.format.alignTables` | `false` | Align table cells when formatting |
+| `carve.lint.upgrade` | `false` | Report Carve 0.1 spellings and offer their quick fixes. A document whose first line opens frontmatter with `carve: 0.1` gets them without it |
+| `carve.render.headingShift` | `0` | Move every heading in the HTML preview and in the HTML and Markdown exports down by `0` to `5` levels |
 | `carve.severities` | `{}` | Per-code severity: `"error"`, `"warning"`, `"information"`, `"hint"` or `"off"`; any value but `"off"` also turns an opt-in rule on |
 | `carve.includes.*` | | See [Includes](#includes) |
 | `carve.pdf.crv2pdfPath`, `carve.pdf.browserPath` | | See [Export](#export) |
@@ -151,10 +153,10 @@ as hints. The keys in `carve.severities` are lint rule ids: use
 `table-marker-run-padding` (it replaces `table-alignment-run-padding`), and
 drop `raw-block-syntax`, which is retired.
 
-Keep these keys in `settings`, not in `initializationOptions`, except
+Keep these keys in `settings`, not in `initialization_options`, except
 `carve.pdfExportCommand` (see [Export](#export)): once
 `settings` holds any key, LSP sends it after startup and the server replaces
-the `carve` options it got from `initializationOptions` with it.
+the `carve` options it got from `initialization_options` with it.
 
 ### Includes
 
@@ -164,17 +166,18 @@ until you turn them on, either by trusting the workspace:
 
 ```jsonc
 {
-	"initializationOptions": { "workspaceTrusted": true },
+	"initialization_options": { "workspaceTrusted": true },
 }
 ```
 
 or by enabling them outright with `"carve.includes.enabled": "on"` in
 `settings`. Targets must stay inside the include root (the project folder, or
 `carve.includes.includeRoot`), remote targets are never fetched, and depth and
-size are bounded. The remaining `carve.includes.*` keys (`includeRoot`,
+size are bounded. `maxDepth` and `maxBytes` can only lower the limits of 16
+levels and 8 MiB. The remaining `carve.includes.*` keys (`includeRoot`,
 `allowAbsolute`, `allowedRemoteHosts`, `maxDepth`, `maxBytes`,
 `maxResolverCalls`) are described in the settings schema and in the
-[carve-lsp README](https://github.com/markup-carve/carve-lsp#include-settings).
+[carve-lsp guide](https://github.com/markup-carve/carve-lsp/blob/main/docs/guide.md#include-settings).
 
 ### Export
 
@@ -194,11 +197,11 @@ client opts in at startup. This package's default settings opt in:
 
 ```jsonc
 {
-	"initializationOptions": { "carve": { "pdfExportCommand": true } },
+	"initialization_options": { "carve": { "pdfExportCommand": true } },
 }
 ```
 
-LSP merges `initializationOptions` from your own settings into these defaults,
+LSP merges `initialization_options` from your own settings into these defaults,
 so setting another key there keeps the PDF action. To turn it off, set
 `"carve": { "pdfExportCommand": false }`.
 
