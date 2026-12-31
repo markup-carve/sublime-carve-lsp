@@ -143,7 +143,7 @@
                     },
                     "carve.includes.includeRoot": {
                       "type": "string",
-                      "markdownDescription": "Containment root for includes. Defaults to the workspace root. Setting it also makes the HTML preview expand includes. Variables such as `${folder}` are expanded."
+                      "markdownDescription": "Containment root for includes. Defaults to the workspace root. A relative path is resolved against the project folder; one that leaves that folder or names no directory in it is ignored. Setting it also makes the HTML preview expand includes. Variables such as `${folder}` are expanded."
                     },
                     "carve.includes.allowAbsolute": {
                       "type": "boolean",
@@ -175,8 +175,9 @@
                     "carve.includes.maxResolverCalls": {
                       "type": "integer",
                       "minimum": 1,
+                      "maximum": 1000,
                       "default": 1000,
-                      "markdownDescription": "Resolver calls one include walk may make."
+                      "markdownDescription": "Resolver calls one include walk may make. 1000 is the default and the maximum."
                     }
                   }
                 }

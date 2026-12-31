@@ -10,14 +10,18 @@ adds everything a language server provides on top of it.
 
 ## Carve 0.2
 
-This release bundles carve-lsp 0.2.2 with the Carve 0.2.2 engine.
+This release bundles carve-lsp 0.2.5 with the Carve 0.2.4 engine.
 Install it from Package Control. What changes for a Sublime user:
 
 - Diagnostics use the Carve 0.2 lint ids. Renamed rules keep their meaning
   under the new id, for example `duplicate-id` (was `duplicate-heading-id`).
   Update any `carve.severities` key that names an old id.
 - Opt-in 0.2 rules, such as `djot-plus-bullet`, stay off until
-  `carve.severities` names them with any value but `"off"`.
+  `carve.severities` names them with any value but `"off"`. The style rules are
+  opt-in too: `block-opener-overindented`, `fence-closer-indented`,
+  `figure-group-single-panel`, `heading-marker-mixed`,
+  `list-item-block-overindented`, `plus-attach`, `slash-emphasis-across-lines`
+  and `table-column-arity`.
 - A `+` alone on an unindented line directly below a list item or a quote
   attaches the block that starts on the next line to that item or quote
   (C2-B-240 to C2-B-253). It stays text if there is a blank line above or below
@@ -51,7 +55,7 @@ Advertised by carve-lsp and surfaced through the LSP package:
 | Feature | What it gives you |
 |---|---|
 | **Diagnostics** | Markdown/Djot habits that silently produce wrong output - `**bold**` (Carve bold is a single `*`), `~~strike~~`, and with `carve.severities` also `+` bullets - plus unresolved references and other document problems |
-| **Code actions** | Quick fixes for those diagnostics, *Align table*, the 0.1 to 0.2 upgrade (and, with `carve.lint.upgrade`, single fixes such as rewriting a deprecated `\|=>` table alignment as `\|={>}`), CSV/TSV to pipe table and back, and *Export as Markdown / HTML / PDF* (see [Export](#export)) |
+| **Code actions** | Quick fixes for those diagnostics, *Align table*, table edits (insert, delete and move rows and columns, align a column, sort rows by a column), the 0.1 to 0.2 upgrade (and, with `carve.lint.upgrade`, single fixes such as rewriting a deprecated `\|=>` table alignment as `\|={>}`), CSV/TSV to pipe table and back, and *Export as Markdown / HTML / PDF* (see [Export](#export)) |
 | **Document symbols** | Headings as an outline (`LSP: Goto Symbol`) |
 | **Hover** | Explains the construct under the cursor |
 | **Go to definition** | Jumps a `</#id>` cross-reference, a `[^footnote]`, or a `[link][ref]` to what it names |
@@ -173,11 +177,13 @@ until you turn them on, either by trusting the workspace:
 
 or by enabling them outright with `"carve.includes.enabled": "on"` in
 `settings`. Targets must stay inside the include root (the project folder, or
-`carve.includes.includeRoot`), remote targets are never fetched, and depth and
-size are bounded. `maxDepth` and `maxBytes` can only lower the limits of 16
-levels and 8 MiB. The remaining `carve.includes.*` keys (`includeRoot`,
-`allowAbsolute`, `allowedRemoteHosts`, `maxDepth`, `maxBytes`,
-`maxResolverCalls`) are described in the settings schema and in the
+`carve.includes.includeRoot`), and remote targets are never fetched. A relative
+`includeRoot` is resolved against the project folder. The server ignores one
+that leaves that folder or names no directory in it.
+
+`maxDepth`, `maxBytes` and `maxResolverCalls` can only lower the limits of 16
+levels, 8 MiB and 1,000 includes. A higher value counts as the limit. The
+settings schema describes all `carve.includes.*` keys, and so does the
 [carve-lsp guide](https://github.com/markup-carve/carve-lsp/blob/main/docs/guide.md#include-settings).
 
 ### Export
@@ -185,11 +191,8 @@ levels and 8 MiB. The remaining `carve.includes.*` keys (`includeRoot`,
 The *Export as Markdown*, *Export as HTML* and *Export as PDF* code actions
 write next to the source: `notes.crv` becomes `notes.md`, `notes.html` or
 `notes.pdf`, replacing an existing file. Run them from **LSP: Source Action**
-in the command palette.
-
-Save the exported Markdown or HTML file before you export again. The server
-works out what to replace from the file on disk, so exporting over an unsaved
-buffer can leave old content behind the new.
+in the command palette. If the Markdown or HTML file is open with unsaved
+changes, the export replaces those too.
 
 The pinned Carve 0.2 engine provides the `markdown` writer (C2-W-001).
 
