@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+## 0.2.3 - 2026-12-31
+
+LSP-carve bundles carve-lsp 0.2.5 with the Carve 0.2.4 engine, and its settings use the current LSP option name.
+
+### Breaking
+
+- Eight style lint rules, such as `plus-attach`, are off until `carve.severities` names them (#54).
+- At most 1,000 includes expand in one document. A higher `carve.includes.maxResolverCalls` counts as 1,000 (#54).
+- A relative `carve.includes.includeRoot` now takes effect, and includes outside it are refused (#54).
+
+### Fixes
+
+- The default settings, schema and guide use `initialization_options`, so following the guide no longer gives a deprecation warning. `initializationOptions` in your own settings still works (#53).
+- Exporting to Markdown or HTML again replaces unsaved text in the open target file (#54).
+- Rename declines a name that is already taken (#54).
+- The settings schema shows the real include limits (#53, #54).
+- The guide corrects `+` lines, command names, the `alt+enter` key and the settings ignored in `.carverc.json` (#51, #52, #54).
+
+### Improvements
+
+- Code actions insert, delete and move table rows and columns, align a column and sort rows by a column (#54).
+- The separator row of a pasted Markdown table is reported (#54).
+- The guide lists `carve.lint.upgrade` and `carve.render.headingShift` (#53).
+
+**Full Changelog**: https://github.com/markup-carve/sublime-carve-lsp/compare/0.2.2...0.2.3
+
 ## 0.2.2 - 2026-12-15
 
 Sublime’s bundled language server now runs carve-lsp 0.2.2, built on Carve 0.2.2 (#50).
